@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Wellness | Holistic Balance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --sage: #7B8C7E;
+            --cream: #F9F7F2;
+            --clay: #D4A373;
+            --dusty-rose: #E2B4BD;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            /* Soft animated background gradient */
+            background: linear-gradient(135deg, #F9F7F2 0%, #F2EFE9 100%);
+            color: #3A3A3A;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        h1, h2, .serif {
+            font-family: 'Playfair Display', serif;
+            color: #2C362E; /* Deep forest green for contrast */
+        }
+
+        /* --- AURA CURSOR --- */
+        #cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--clay);
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 50%;
+        }
+
+        #cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--sage);
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9998;
+            border-radius: 50%;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Ambient Background Blobs - Enhanced Colors */
+        .blob {
+            position: absolute;
+            filter: blur(90px);
+            z-index: 0;
+            opacity: 0.5;
+            border-radius: 50%;
+        }
+
+        .cursor-hover-state {
+            background-color: rgba(212, 163, 115, 0.15); /* Clay tint */
+            border-color: var(--clay) !important;
+            transform: scale(1.8);
+        }
+
+        /* Custom Selection Color */
+        ::selection {
+            background: var(--sage);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <div class="blob bg-[#7B8C7E] w-[600px] h-[600px] -top-40 -left-20"></div>
+    <div class="blob bg-[#E2B4BD] w-[500px] h-[500px] top-1/2 right-[-10%]"></div>
+    <div class="blob bg-[#D4A373] w-[450px] h-[450px] bottom-[-10%] left-[10%]"></div>
+
+    <nav class="fixed w-full z-50 px-8 py-8 transition-all duration-500">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-3xl font-bold tracking-tighter serif italic text-[#2C362E]">Aura</div>
+            
+            <div class="hidden md:flex space-x-12 text-[10px] uppercase tracking-[0.3em] font-semibold text-slate-600">
+                <a href="#about" class="hover:text-[#7B8C7E] transition-colors">Philosophy</a>
+                <a href="#services" class="hover:text-[#7B8C7E] transition-colors">Practices</a>
+                <a href="#contact" class="hover:text-[#7B8C7E] transition-colors">Connect</a>
+            </div>
+
+            <button class="group relative px-8 py-3 overflow-hidden border border-[#2C362E] text-[10px] uppercase tracking-widest font-bold transition-colors duration-500 hover:text-white">
+                <span class="relative z-10">Book Session</span>
+                <div class="absolute inset-0 bg-[#2C362E] translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+            </button>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center px-6">
+        <div class="max-w-5xl text-center z-10">
+            <span class="inline-block mb-8 text-[10px] uppercase tracking-[0.5em] text-[#7B8C7E] font-bold">
+                Elevating the Human Experience
+            </span>
+            <h1 class="text-7xl md:text-9xl mb-10 leading-[0.9] tracking-tight">
+                Inner calm <br> 
+                <span class="italic font-light text-[#D4A373]">reimagined.</span>
+            </h1>
+            <p class="max-w-lg mx-auto text-slate-500 leading-relaxed mb-12 font-light text-lg">
+                Modern wellness rooted in ancestral wisdom. We provide the space for your body to remember how to heal.
+            </p>
+            <div class="flex justify-center space-x-6">
+                <a href="#explore" class="px-10 py-5 bg-[#7B8C7E] text-white text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-[#2C362E] transition-all duration-500 shadow-xl shadow-sage/20">
+                    Begin Journey
+                </a>
+            </div>
+        </div>
+    </header>
+<section id="explore" class="py-32 px-6 relative z-10 bg-[#FDFCFB]">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16">
+        <div class="group">
+            <div class="aspect-[4/5] bg-[#F2EFE9] mb-8 overflow-hidden shadow-[0_20px_50px_rgba(44,54,46,0.15)] transition-all duration-700 group-hover:-translate-y-4 group-hover:shadow-[0_30px_60px_rgba(212,163,115,0.3)] rounded-sm">
+                <img src="https://images.unsplash.com/photo-1517960413843-0aee8e2b3285?auto=format&fit=crop&q=80&w=1000" 
+                     alt="Meditation" 
+                     class="w-full h-full object-cover grayscale brightness-90 group-hover:grayscale-0 group-hover:brightness-110 transition duration-[1500ms] scale-110 group-hover:scale-100">
+            </div>
+            <span class="text-[10px] uppercase tracking-widest text-[#7B8C7E] font-black mb-2 block">Mindfulness</span>
+            <h3 class="text-3xl serif mb-4 italic text-[#2C362E] group-hover:text-[#D4A373] transition-colors duration-500">Somatic Breathwork</h3>
+            <p class="text-sm text-slate-500 leading-relaxed font-light group-hover:text-slate-800 transition-colors">Release stored tension through guided circular breathing techniques.</p>
+        </div>
+
+        <div class="group">
+            <div class="aspect-[4/5] bg-[#F2EFE9] mb-8 overflow-hidden shadow-[0_20px_50px_rgba(44,54,46,0.15)] transition-all duration-700 group-hover:-translate-y-4 group-hover:shadow-[0_30px_60px_rgba(212,163,115,0.3)] rounded-sm">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000" 
+                     alt="Yoga" 
+                     class="w-full h-full object-cover grayscale brightness-90 group-hover:grayscale-0 group-hover:brightness-110 transition duration-[1500ms] scale-110 group-hover:scale-100">
+            </div>
+            <span class="text-[10px] uppercase tracking-widest text-[#7B8C7E] font-black mb-2 block">Movement</span>
+            <h3 class="text-3xl serif mb-4 italic text-[#2C362E] group-hover:text-[#D4A373] transition-colors duration-500">Ancestral Yoga</h3>
+            <p class="text-sm text-slate-500 leading-relaxed font-light group-hover:text-slate-800 transition-colors">A slow, intentional flow designed to align your energetic centers.</p>
+        </div>
+
+        <div class="group">
+            <div class="aspect-[4/5] bg-[#F2EFE9] mb-8 overflow-hidden shadow-[0_20px_50px_rgba(44,54,46,0.15)] transition-all duration-700 group-hover:-translate-y-4 group-hover:shadow-[0_30px_60px_rgba(212,163,115,0.3)] rounded-sm">
+                <img src="https://images.unsplash.com/photo-1528712306091-ed0763094c98?auto=format&fit=crop&q=80&w=1000" 
+                     alt="Healing" 
+                     class="w-full h-full object-cover grayscale brightness-90 group-hover:grayscale-0 group-hover:brightness-110 transition duration-[1500ms] scale-110 group-hover:scale-100">
+            </div>
+            <span class="text-[10px] uppercase tracking-widest text-[#7B8C7E] font-black mb-2 block">Sound</span>
+            <h3 class="text-3xl serif mb-4 italic text-[#2C362E] group-hover:text-[#D4A373] transition-colors duration-500">Crystal Alchemy</h3>
+            <p class="text-sm text-slate-500 leading-relaxed font-light group-hover:text-slate-800 transition-colors">Frequency-based healing using 432Hz tuned quartz bowls.</p>
+        </div>
+    </div>
+</section>
+
+
+<section class="py-32 px-6 bg-[#FDFCFB] overflow-hidden">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-24">
+        <div class="md:w-1/2 relative">
+            <div class="absolute -inset-10 border border-[#D4A373]/20 rounded-full animate-[spin_20s_linear_infinite]"></div>
+            <div class="aspect-square bg-[#F2EFE9] rounded-sm overflow-hidden shadow-2xl relative z-10 group">
+                <img src="https://images.unsplash.com/photo-1615485290382-441e4d0c9cb5?auto=format&fit=crop&q=80&w=1000" 
+                     class="w-full h-full object-cover grayscale brightness-95 group-hover:grayscale-0 transition-all duration-1000 scale-110 group-hover:scale-100">
+            </div>
+        </div>
+        <div class="md:w-1/2">
+            <span class="text-[10px] uppercase tracking-[0.5em] text-[#B89C8F] font-bold block mb-6">Home Rituals</span>
+            <h2 class="text-5xl serif italic text-[#2C362E] mb-8 leading-tight">The Somatic <br> Earth Kit.</h2>
+            <p class="text-sm text-slate-500 leading-relaxed font-light mb-10 max-w-md">
+                A curated collection of hand-harvested resin, a weighted linen eye mask, and frequency-tuned binaural recordings. Designed to recreate the Aura sanctuary in your private space.
+            </p>
+            <div class="flex items-center space-x-8">
+                <button class="px-10 py-4 bg-[#2C362E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-[#D4A373] transition-all duration-500 rounded-sm">
+                    Acquire Kit — $85
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<section id="about" class="py-32 px-6 bg-[#1A1F1B] text-[#F9F7F2] relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-[#D4A373]/20 blur-[150px] rounded-full -mr-64 -mt-64 animate-pulse"></div>
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-20 relative z-10">
+        <div class="md:w-1/2">
+            <h2 class="text-5xl md:text-7xl serif italic mb-8 text-[#D4A373] leading-tight">Ancestral wisdom for the modern mind.</h2>
+            <p class="text-lg font-light leading-relaxed mb-8 text-[#F9F7F2]/90">
+                In a world designed to keep us in constant motion, Aura provides the radical invitation to stop. We believe that healing isn't something you achieve—it's something you allow when the noise finally fades.
+            </p>
+            <div class="flex items-center space-x-6">
+                <div class="w-16 h-[2px] bg-[#D4A373]"></div>
+                <span class="text-[11px] uppercase tracking-[0.5em] text-[#7B8C7E] font-bold">Our Core Philosophy</span>
+            </div>
+        </div>
+        <div class="md:w-1/2 relative">
+            <div class="aspect-square bg-[#7B8C7E]/5 rounded-full flex items-center justify-center p-12 border border-[#D4A373]/30 backdrop-blur-md shadow-[inset_0_0_50px_rgba(212,163,115,0.1)] transition-transform duration-1000 hover:scale-[1.05] group">
+                <div class="text-center">
+                    <p class="serif text-4xl italic mb-6 leading-snug group-hover:text-[#D4A373] transition-colors duration-700">"Silence is the <br> soul's primary language."</p>
+                    <span class="text-xs uppercase tracking-widest text-[#D4A373] font-bold">— Rumi</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="py-32 px-6 bg-[#FDFCFB]">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="text-5xl md:text-6xl serif italic mb-20 text-center text-[#2C362E]">Guided Rituals</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-[#F9F7F2] p-12 hover:bg-white transition-all duration-500 group border border-[#7B8C7E]/10 hover:border-[#D4A373]/40 shadow-sm hover:shadow-2xl">
+                <div class="flex justify-between items-start mb-8">
+                    <h4 class="text-3xl serif text-[#2C362E] group-hover:text-[#7B8C7E] transition-colors">Introductory Aura</h4>
+                    <span class="text-2xl serif italic text-[#D4A373] drop-shadow-sm">$120</span>
+                </div>
+                <ul class="text-sm space-y-5 mb-12 text-slate-500 font-light border-l border-[#D4A373]/20 pl-6">
+                    <li class="ritual-item group-hover:text-slate-900 transition-colors">— 60 Minute Somatic Breathwork</li>
+                    <li class="ritual-item group-hover:text-slate-900 transition-colors">— Personalized Essential Oil Blend</li>
+                    <li class="ritual-item group-hover:text-slate-900 transition-colors">— Post-session Integration Tea</li>
+                </ul>
+                <button data-ritual="Introductory Aura" class="book-btn ritual-item w-full py-4 text-[11px] uppercase tracking-[0.3em] font-bold bg-[#2C362E] text-white group-hover:bg-[#D4A373] transition-all duration-500 rounded-sm shadow-lg group-hover:shadow-[#D4A373]/20">
+                    Book Ritual
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="bookingModal" class="fixed inset-0 z-[100] invisible">
+    <div id="modalBackdrop" class="absolute inset-0 bg-[#2C362E]/40 backdrop-blur-sm opacity-0 transition-opacity duration-500"></div>
+    
+    <div id="modalPanel" class="absolute top-0 right-0 h-full w-full max-w-md bg-[#FDFCFB] translate-x-full transition-transform duration-500 ease-out p-12 shadow-2xl">
+        <button id="closeModal" class="absolute top-8 right-8 text-[#2C362E] hover:text-[#D4A373] transition-colors">
+            <span class="text-xs uppercase tracking-widest font-bold">Close ✕</span>
+        </button>
+        
+        <div class="mt-12">
+            <span class="text-[10px] uppercase tracking-[0.4em] text-[#7B8C7E] font-bold block mb-2">Reservation</span>
+            <h3 id="selectedRitual" class="text-3xl serif italic text-[#2C362E] mb-8">Guided Ritual</h3>
+            
+            <form class="space-y-6">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-slate-400 mb-2">Full Name</label>
+                    <input type="text" class="w-full bg-transparent border-b border-[#7B8C7E]/30 py-2 outline-none focus:border-[#D4A373] transition-colors italic">
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-slate-400 mb-2">Email Address</label>
+                    <input type="email" class="w-full bg-transparent border-b border-[#7B8C7E]/30 py-2 outline-none focus:border-[#D4A373] transition-colors italic">
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-slate-400 mb-2">Preferred Date</label>
+                    <input type="date" class="w-full bg-transparent border-b border-[#7B8C7E]/30 py-2 outline-none focus:border-[#D4A373] transition-colors italic">
+                </div>
+                <button type="submit" class="w-full py-4 bg-[#2C362E] text-white text-[10px] uppercase tracking-widest font-bold mt-12 hover:bg-[#D4A373] transition-all duration-500">
+                    Confirm Availability
+                </button>
+            </form>
+            <p class="mt-8 text-[9px] text-slate-400 text-center uppercase tracking-widest leading-relaxed">
+                By submitting, you agree to our 24-hour <br> sanctuary cancellation policy.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div id="bookingModal" class="fixed inset-0 z-[100] invisible">
+    <div id="modalBackdrop" class="absolute inset-0 bg-[#2C362E]/40 backdrop-blur-sm opacity-0 transition-opacity duration-500"></div>
+    
+    <div id="modalPanel" class="absolute top-0 right-0 h-full w-full max-w-md bg-[#FDFCFB] translate-x-full transition-transform duration-500 ease-out p-12 shadow-2xl">
+        
+        <button id="closeModal" class="absolute top-8 right-8 text-[#2C362E] hover:text-[#D4A373] transition-colors z-20">
+            <span class="text-xs uppercase tracking-widest font-bold">Close ✕</span>
+        </button>
+        
+        <div id="modalContent" class="mt-12 transition-opacity duration-500">
+            <span class="text-[10px] uppercase tracking-[0.4em] text-[#7B8C7E] font-bold block mb-2">Reservation</span>
+            <h3 id="selectedRitual" class="text-3xl serif italic text-[#2C362E] mb-8">Guided Ritual</h3>
+            
+            <form id="bookingForm" class="space-y-6">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-slate-400 mb-2">Full Name</label>
+                    <input required type="text" class="w-full bg-transparent border-b border-[#7B8C7E]/30 py-2 outline-none focus:border-[#D4A373] transition-colors italic text-[#2C362E]">
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-slate-400 mb-2">Email Address</label>
+                    <input required type="email" class="w-full bg-transparent border-b border-[#7B8C7E]/30 py-2 outline-none focus:border-[#D4A373] transition-colors italic text-[#2C362E]">
+                </div>
+                <button type="submit" class="w-full py-4 bg-[#2C362E] text-white text-[10px] uppercase tracking-widest font-bold mt-12 hover:bg-[#D4A373] transition-all duration-500 shadow-lg hover:shadow-[#D4A373]/20">
+                    Confirm Availability
+                </button>
+            </form>
+        </div>
+
+        <div id="successState" class="absolute inset-0 flex flex-col items-center justify-center p-12 opacity-0 pointer-events-none transition-opacity duration-700">
+            <div class="w-20 h-20 border border-[#D4A373] rounded-full flex items-center justify-center mb-6 animate-pulse">
+                <span class="text-[#D4A373] text-3xl">✦</span>
+            </div>
+            <h3 class="serif italic text-2xl text-[#2C362E] mb-2">Intent Received</h3>
+            <p class="text-[10px] uppercase tracking-widest text-[#7B8C7E] text-center leading-relaxed">
+                We will reach out to your <br> spirit shortly.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+    <footer id="contact" class="pt-32 pb-12 px-6 bg-[#2C362E]">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
+            
+            <div class="md:col-span-2">
+                <h2 class="text-4xl serif italic mb-8 text-[#F9F7F2]">Aura</h2>
+                <p class="max-w-xs text-sm text-[#F9F7F2]/60 font-light leading-relaxed">
+                    Join our circle for seasonal insights, wellness rituals, and early access to sanctuary retreats.
+                </p>
+                <div class="mt-8 flex border-b border-[#D4A373]/30 pb-2 focus-within:border-[#D4A373] transition-colors duration-500">
+                    <input type="email" 
+                           placeholder="Your Email" 
+                           class="bg-transparent border-none outline-none text-sm w-full font-light italic text-[#F9F7F2] placeholder-[#7B8C7E]/50">
+                    <button class="text-[10px] uppercase tracking-widest font-bold text-[#D4A373] hover:text-[#F9F7F2] transition-colors">
+                        Join
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <h5 class="text-[10px] uppercase tracking-[0.3em] font-bold mb-6 text-[#7B8C7E]">Navigation</h5>
+                <ul class="text-sm space-y-4 font-light text-[#F9F7F2]/70">
+                    <li><a href="#explore" class="hover:text-[#D4A373] transition-colors duration-300">Practices</a></li>
+                    <li><a href="#about" class="hover:text-[#D4A373] transition-colors duration-300">The Sanctuary</a></li>
+                    <li><a href="#" class="hover:text-[#D4A373] transition-colors duration-300">Journal</a></li>
+                    <li><a href="#services" class="hover:text-[#D4A373] transition-colors duration-300">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="text-[10px] uppercase tracking-[0.3em] font-bold mb-6 text-[#7B8C7E]">Follow</h5>
+                <ul class="text-sm space-y-4 font-light text-[#F9F7F2]/70">
+                    <li><a href="#" class="hover:text-[#D4A373] transition-colors duration-300">Instagram</a></li>
+                    <li><a href="#" class="hover:text-[#D4A373] transition-colors duration-300">Pinterest</a></li>
+                    <li><a href="#" class="hover:text-[#D4A373] transition-colors duration-300">Spotify</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row justify-between items-center pt-12 border-t border-[#7B8C7E]/10 text-[9px] uppercase tracking-[0.4em] text-[#7B8C7E]">
+            <p>© 2026 Aura Wellness. All Rights Reserved.</p>
+            <div class="flex space-x-8 mt-6 md:mt-0">
+                <a href="#" class="hover:text-[#F9F7F2] transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-[#F9F7F2] transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+
+<script>
+    // Register GSAP Plugins
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+    // --- 1. SELECTION & STATE ---
+    const dot = document.getElementById('cursor-dot');
+    const outline = document.getElementById('cursor-outline');
+    let mouseX = 0, mouseY = 0, outX = 0, outY = 0;
+
+    // --- 2. CURSOR ANIMATION ---
+    window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        // Immediate dot follow with slight duration for smoothness
+        gsap.to(dot, { x: mouseX - 4, y: mouseY - 4, duration: 0.1 });
+    });
+
+    function animateCursor() {
+        // Smooth "heavy" lag for the outline ring
+        outX += (mouseX - outX) * 0.08;
+        outY += (mouseY - outY) * 0.08;
+        gsap.set(outline, { x: outX - 20, y: outY - 20 });
+        requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // --- 3. INTERACTIVE HOVER EFFECTS ---
+    // Targets links, buttons, cards, and input fields
+    const interactives = document.querySelectorAll('a, button, .group, input');
+    interactives.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            outline.classList.add('cursor-hover-state');
+            gsap.to(dot, { scale: 1.5, backgroundColor: '#D4A373' });
+            gsap.to(outline, { borderColor: "#D4A373", duration: 0.3 });
+        });
+        el.addEventListener('mouseleave', () => {
+            outline.classList.remove('cursor-hover-state');
+            gsap.to(dot, { scale: 1, backgroundColor: '#D4A373' });
+            gsap.to(outline, { borderColor: "#7B8C7E", duration: 0.3 });
+        });
+    });
+
+    // --- 4. HERO ENTRANCE (Page Load) ---
+    const entranceTl = gsap.timeline({ defaults: { ease: "power4.out", duration: 2 } });
+    entranceTl.from("header h1", { y: 100, opacity: 0, delay: 0.5 })
+              .from("header p", { opacity: 0, y: 20 }, "-=1.5")
+              .from("nav", { y: -50, opacity: 0 }, "-=1.8")
+              .from(".blob", { scale: 0, opacity: 0, stagger: 0.2 }, "-=2");
+
+    // --- 5. SCROLL-BASED REVEALS ---
+    const revealElements = document.querySelectorAll('section, .group, .serif');
+    revealElements.forEach((el) => {
+        gsap.fromTo(el, 
+            { opacity: 0, y: 50, filter: "blur(5px)" },
+            { 
+                opacity: 1, 
+                y: 0, 
+                filter: "blur(0px)",
+                duration: 1.5,
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                }
+            }
+        );
+    });
+
+    // --- 6. PARALLAX & AMBIENT EFFECTS ---
+    // Subtle parallax shift for images
+    document.querySelectorAll('img').forEach(img => {
+        gsap.to(img, {
+            y: -40,
+            ease: "none",
+            scrollTrigger: {
+                trigger: img,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+    });
+
+    // Floating background blobs
+    gsap.to(".blob", {
+        x: "random(-150, 150)",
+        y: "random(-150, 150)",
+        scale: "random(0.8, 1.2)",
+        duration: 15,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        stagger: { amount: 3, from: "random" }
+    });
+
+    // Animated divider line in About section
+    gsap.to(".w-12.h-\\[1px\\]", {
+        scaleX: 3,
+        duration: 2,
+        scrollTrigger: {
+            trigger: "#about",
+            start: "top center",
+            scrub: 1
+        }
+    });
+
+    // --- 7. SMOOTH SCROLLING NAVIGATION ---
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const target = document.querySelector(targetId);
+            if(target) {
+                gsap.to(window, { 
+                    duration: 1.5, 
+                    scrollTo: { y: target, offsetY: 50 }, 
+                    ease: "power4.inOut" 
+                });
+            }
+        });
+    });
+
+    // --- 8. PRICING TABLE STAGGERED REVEAL ---
+    const pricingCards = document.querySelectorAll('#services .bg-\\[#F9F7F2\\]');
+
+    pricingCards.forEach((card) => {
+        // Find all the list items and the button inside this specific card
+        const elementsToFade = card.querySelectorAll('.ritual-item');
+        
+        gsap.from(elementsToFade, {
+            scrollTrigger: {
+                trigger: card,
+                start: "top 75%", // Starts when the card is 75% visible
+                toggleActions: "play none none none"
+            },
+            y: 20,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.15, // This creates the "one-by-one" waterfall effect
+            ease: "power2.out"
+        });
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('bookingModal');
+    const panel = document.getElementById('modalPanel');
+    const backdrop = document.getElementById('modalBackdrop');
+    const ritualTitle = document.getElementById('selectedRitual');
+    const closeBtn = document.getElementById('closeModal');
+    const bookButtons = document.querySelectorAll('.book-btn');
+
+    const openModal = (ritualName) => {
+        ritualTitle.innerText = ritualName;
+        modal.classList.remove('invisible');
+        // Small delay to allow CSS transitions to fire
+        setTimeout(() => {
+            panel.classList.remove('translate-x-full');
+            backdrop.classList.add('opacity-100');
+        }, 10);
+    };
+
+    const closeModal = () => {
+        panel.classList.add('translate-x-full');
+        backdrop.classList.remove('opacity-100');
+        setTimeout(() => {
+            modal.classList.add('invisible');
+        }, 500);
+    };
+
+    bookButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const ritual = btn.getAttribute('data-ritual');
+            openModal(ritual);
+        });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+});
+const bookingForm = document.getElementById('bookingForm');
+const modalContent = document.getElementById('modalContent');
+const successState = document.getElementById('successState');
+
+bookingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // 1. Fade out the form
+    modalContent.style.opacity = '0';
+    modalContent.style.pointerEvents = 'none';
+
+    // 2. Fade in the success checkmark
+    setTimeout(() => {
+        successState.classList.remove('opacity-0');
+        successState.classList.add('opacity-100');
+    }, 400);
+
+    // 3. Automatically close the modal after a few seconds
+    setTimeout(() => {
+        closeModal();
+        
+        // Reset the modal for next time after it finishes sliding away
+        setTimeout(() => {
+            modalContent.style.opacity = '1';
+            modalContent.style.pointerEvents = 'all';
+            successState.classList.add('opacity-0');
+            successState.classList.remove('opacity-100');
+            bookingForm.reset();
+        }, 500);
+    }, 2500);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Element Selectors
+    const modal = document.getElementById('bookingModal');
+    const panel = document.getElementById('modalPanel');
+    const backdrop = document.getElementById('modalBackdrop');
+    const closeBtn = document.getElementById('closeModal');
+    const ritualTitle = document.getElementById('selectedRitual');
+    const bookButtons = document.querySelectorAll('.book-btn');
+    const bookingForm = document.getElementById('bookingForm');
+    const modalContent = document.getElementById('modalContent');
+    const successState = document.getElementById('successState');
+
+    // Helper to check if modal elements exist before running
+    if (!modal || !panel || !backdrop) return;
+
+    // 2. Open Modal Logic
+    const openModal = (ritualName) => {
+        if (ritualTitle) ritualTitle.innerText = ritualName;
+        
+        modal.classList.remove('invisible');
+        // Small delay to ensure the 'invisible' class removal registers before animating
+        requestAnimationFrame(() => {
+            panel.classList.remove('translate-x-full');
+            backdrop.classList.add('opacity-100');
+        });
+    };
+
+    // 3. Close Modal Logic
+    const closeModal = () => {
+        panel.classList.add('translate-x-full');
+        backdrop.classList.remove('opacity-100');
+        
+        // Wait for transition (500ms) before hiding completely
+        setTimeout(() => {
+            modal.classList.add('invisible');
+            resetModalState(); 
+        }, 500);
+    };
+
+    // 4. Reset Logic (Returns modal to "Form State")
+    const resetModalState = () => {
+        if (modalContent && successState && bookingForm) {
+            modalContent.style.opacity = '1';
+            modalContent.style.pointerEvents = 'all';
+            successState.classList.add('opacity-0');
+            successState.classList.remove('opacity-100');
+            bookingForm.reset();
+        }
+    };
+
+    // 5. Form Submission & Success Animation
+    if (bookingForm) {
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Step A: Fade out the form
+            modalContent.style.opacity = '0';
+            modalContent.style.pointerEvents = 'none';
+
+            // Step B: Fade in success state
+            setTimeout(() => {
+                successState.classList.remove('opacity-0');
+                successState.classList.add('opacity-100');
+            }, 400);
+
+            // Step C: Auto-close after 3 seconds
+            setTimeout(() => {
+                closeModal();
+            }, 3000);
+        });
+    }
+
+    // 6. Event Listeners
+    bookButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const ritual = btn.getAttribute('data-ritual') || "Guided Ritual";
+            openModal(ritual);
+        });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (backdrop) backdrop.addEventListener('click', closeModal);
+
+    // Escape key to close
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('invisible')) {
+            closeModal();
+        }
+    });
+});
+</script>
+</body>
+</html>
